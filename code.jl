@@ -185,7 +185,6 @@ function solve_alpha_multistart(M::AbstractMatrix{<:Real}; nstarts::Int=10)
         if converged(sol)
             α = softmax_from_reduced(sol.zero)
 
-            # --- CORRECT residual computation (fixed bug) ---
             # residual_on_y! writes an (m-1)-vector; use that to compute norm.
             Gsmall = zeros(eltype(α), m - 1)
             residual_on_y!(Gsmall, sol.zero, eq_inds, lt_inds, V)
